@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Complaints: What Gets Fixed · George Nakhleh</title>
+<meta name="description" content="By George Nakhleh. Which credit card problems end in money back, what changed, and what a bank should watch. Built from 167,000 public complaints.">
+<link rel="canonical" href="https://nakhg.github.io/card-complaints/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Credit Card Complaints: What Gets Fixed">
+<meta property="og:description" content="Which credit card problems end in money back, what changed, and what to watch.">
+<meta property="og:url" content="https://nakhg.github.io/card-complaints/">
+<meta name="author" content="George Nakhleh">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315233b'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23aeb8c4'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%233fb68f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="brand" href="#main">Credit Card Complaints</a>
+  <nav aria-label="On this page"><a href="#kinds">The problems</a><a href="#watch">What to watch</a><a href="#built">How it's built</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>When a cardholder complains, what gets it fixed?</h1>
+  <p class="lede">Most people who take a credit card complaint to the government say they tried the company first. The government sends it back to the company, and sometimes the second answer is money back. This page looks at how 167,000 of those complaints ended, what has changed, and what is worth watching.</p>
+  <h2 class="short">The short version</h2>
+  <ol class="points">
+    <li><a href="#five-h"><mark>Five problems account for 74% of refunds.</mark></a> Purchase disputes alone are 37%.</li>
+    <li><a href="#money-h"><mark>People complain most where the fewest dollars are.</mark></a> Purchase disputes cover far less money than interest and draw six times the complaints.</li>
+    <li><a href="#change-h"><mark>Dispute complaints more than doubled in two years</mark></a>, and the share ending in money back fell from 35% to 27%. More of them now <a href="#words-h">read like formal letters</a>.</li>
+    <li><a href="#peers-h"><mark>The company matters.</mark></a> The same kind of dispute ends in money back 56% of the time at Bank of America and 11% at Barclays, partly for reasons this data can't show. For its size, <a href="#size-h">JPMorgan Chase draws the fewest</a> dispute complaints.</li>
+    <li><a href="#watch"><mark>A simple monthly check would have caught it early</mark></a>, in May 2025, seven months before the biggest jump.</li>
+  </ol>
+</section>
+
+<section class="desk" aria-labelledby="desk-h">
+  <div class="desk-in">
+    <h2 id="desk-h">You take the call</h2>
+    <p>Five customers have already complained to the government. Out of 100 people with the same problem, how many got money back? Drag the slider to guess.</p>
+    <ul class="key" aria-label="How a complaint can end">
+    <li><i class="money"></i>Money back: a refund, a credit or a reversed fee</li><li><i class="fix"></i>Another fix, such as a corrected record</li><li><i class="told"></i>An explanation only</li>
+  </ul>
+    <div id="game" aria-live="polite"><noscript>The guessing game needs JavaScript. Everything else on this page works without it.</noscript></div>
+    <p class="small">I wrote the customers' lines as examples. How the complaints ended is real.</p>
+  </div>
+</section>
+
+<section aria-labelledby="left-h">
+  <h2 id="left-h">Very few disputes ever reach the government</h2>
+  <p>Cardholders <button type="button" class="term" data-tip="To dispute a charge is to challenge a purchase on your card, such as an order that never came or a subscription you canceled. The bank then decides who is right.">disputed</button> <mark>$9.8 billion of charges in 2024, and $5.9 billion came off their bills</mark>, according to the <button type="button" class="term" data-tip="The Consumer Financial Protection Bureau, the US agency that takes these complaints and passes them to the company.">CFPB</button>'s <a href="https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025.pdf">card market report</a>. The complaints on this page are the cases a bank's own process didn't settle.</p>
+  <figure>
+    <figcaption>For each dispute complaint to the government, banks gave about 3,000 credits</figcaption>
+    <div id="field"></div>
+  </figure>
+  <details class="more"><summary>This is an estimate. How I worked it out</summary>
+    <p>The CFPB report gives dollars credited and the average credit, which works out to about 29 million credits. The 14 companies on this page drew 9,200 purchase dispute complaints that year. Adding complaints about charges people didn't recognize would make it about 2,400 to one. The report and this page cover overlapping but different sets of companies.</p>
+  </details>
+  <p>So the rates here describe what was left over. They can show which problems keep escaping and when something shifts. They can't show how well a bank handles disputes overall.</p>
+</section>
+
+<section aria-labelledby="five-h">
+  <h2 id="five-h">Five problems account for three out of four refunds</h2>
+  <p>They are <mark>46% of complaints but 74% of refunds</mark>. The same five led in the same order in each of the past three years.</p>
+  <figure>
+    <figcaption>Each problem's share of complaints and of refunds</figcaption>
+    <div id="five" class="bars"></div>
+  </figure>
+  <p>Refunds aren't the only measure of a problem. A card opened without consent ends in money back only 3% of the time, and may be the most serious problem here.</p>
+  <details class="more"><summary>Does this hold at every company?</summary>
+    <p>Yes. The five make up most refunds at all 14 card companies I looked at, from 61% at one to 89% at another, though the order differs. "Refunds" here counts complaints that ended in money back. The amounts aren't published.</p>
+  </details>
+</section>
+
+<section aria-labelledby="money-h">
+  <h2 id="money-h">People complain most where the fewest dollars are</h2>
+  <p>Interest is by far the biggest cost of a credit card, and it draws the fewest complaints of these three. <mark>Each billion dollars in dispute drew about 940 complaints. Each billion in interest drew 9.</mark> That makes sense: people know a card charges interest, but a disputed charge is one they have already rejected.</p>
+  <figure>
+    <figcaption>US credit cards in 2024: dollars involved, and complaints about them</figcaption>
+    <div id="stakes"></div>
+  </figure>
+  <details class="more"><summary>The gap is rough. Where the figures come from</summary>
+    <p>Dollars are from the CFPB's card market report and cover large card issuers. Complaints are for the 14 companies on this page, so read the gap as rough. The disputed amount is what customers challenged, not what they lost.</p>
+  </details>
+  <h3 class="sub">Whose money comes back</h3>
+  <p>"Money back" looks the same to a customer. For the bank, it matters who pays.</p>
+  <figure>
+    <figcaption>Who usually pays, for every 100 complaints that ended in money back</figcaption>
+    <div class="purse" role="img" aria-label="Of 100: the merchant usually pays for 38, the bank for 29, either one for 11, and 22 are unclear">
+      <div style="flex:38 0 0"><b>38</b><i class="p-merchant"></i></div>
+      <div style="flex:29 0 0"><b>29</b><i class="p-bank"></i></div>
+      <div style="flex:11 0 0"><b>11</b><i class="p-either"></i></div>
+      <div style="flex:22 0 0"><b>22</b><i class="p-unclear"></i></div>
+    </div>
+    <ul class="payers">
+      <li><b><i class="p-merchant"></i>The merchant</b>Purchase disputes. An upheld dispute is <a href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/merchant-processing/pub-ch-merchant-processing.pdf">charged back to the merchant</a>.</li>
+      <li><b><i class="p-bank"></i>The bank</b>Fees, interest, rewards and offers. It gives up its own income.</li>
+      <li><b><i class="p-either"></i>Either one</b>Charges the customer didn't make. Card network rules decide, and the customer owes <a href="https://www.law.cornell.edu/cfr/text/12/1026.12">$50 at most</a>.</li>
+      <li><b><i class="p-unclear"></i>Unclear</b>Payment problems, closed accounts and the rest.</li>
+    </ul>
+  </figure>
+  <details class="more"><summary>This split is my own grouping. How it works</summary>
+    <p>I grouped these by the type of problem. The data doesn't say who paid in any single case, and a bank can also refund a dispute from its own pocket.</p>
+  </details>
+  <p>So when a bank wrongly turns down a dispute, <mark>it saves a merchant's money and risks its own customer</mark>.</p>
+  <h3 class="sub">The refunds themselves are small</h3>
+  <p>About 11,800 dispute complaints on this page ended in money back over three years. At average credit sizes that is roughly $2.4 million. Even if these cases were ten times larger than average, it would be under $25 million, against $5.9 billion taken off bills in 2024 alone.</p>
+  <p>The bigger cost is probably the customers who leave, and the wrong answers nobody complains about. Neither is in public data, so a bank would have to price them from its own records.</p>
+</section>
+
+<section id="kinds" aria-labelledby="kinds-h">
+  <h2 id="kinds-h">Each kind of problem raises a different question</h2>
+  <p>I sorted the problems by what it takes to resolve them, without looking at how they ended. <mark>Problems that need evidence are 38% of complaints but half of all refunds.</mark> The bank's own charges and offers are 26% of complaints and 36% of refunds.</p>
+  <p>Public data can't say what a bank should change. It can say which question to take to the bank's own records.</p>
+  <ul class="key" aria-label="How a complaint can end">
+    <li><i class="money"></i>Money back: a refund, a credit or a reversed fee</li><li><i class="fix"></i>Another fix, such as a corrected record</li><li><i class="told"></i>An explanation only</li>
+  </ul>
+  <p class="small">Most common problems first. The figure beside each one is money back or another fix, whichever happened more often.</p>
+  <div class="lanes">
+    <article class="lane" data-lane="investigate">
+      <h3>Needs evidence</h3>
+      <p>A merchant or a thief may be involved, and the two are different work. A merchant dispute turns on card network rules and what the merchant can show. A charge or account the customer didn't make is a fraud claim.</p>
+      <p class="watch"><b>Worth asking:</b> which denials are later reversed, and what did the first review miss?</p>
+      <div class="rows"></div>
+    </article>
+    <article class="lane" data-lane="settle">
+      <h3>The bank's own charges and offers</h3>
+      <p>The facts sit in the bank's own systems. Many banks already let agents waive a fee, so these are cases where that didn't settle it.</p>
+      <p class="watch"><b>Worth asking:</b> did the customer ask before complaining, and what were they told?</p>
+      <div class="rows"></div>
+    </article>
+    <article class="lane" data-lane="correct">
+      <h3>Something to put right</h3>
+      <p>A card that doesn't work, an account that won't close, or an error on a credit report. Money is rarely the answer, which says nothing about how serious the problem is.</p>
+      <p class="watch"><b>Worth asking:</b> how long did the error last, and did it come back?</p>
+      <div class="rows"></div>
+    </article>
+    <article class="lane" data-lane="explain">
+      <h3>A decision the customer disagrees with</h3>
+      <p>Applications turned down, accounts closed, limits refused. An explanation can be the right ending here, if it gives the actual reason.</p>
+      <p class="watch"><b>Worth asking:</b> did the customer understand the reason, and do similar customers get the same answer?</p>
+      <div class="rows"></div>
+    </article>
+  </div>
+  <details class="more"><summary>What's included</summary>
+    <p>How complaints of each kind ended. Lists the problems with 900 or more complaints, 88% of the total. "Other problem" and "customer service" are left out because they say too little, and hardship because it calls for a payment plan.</p>
+  </details>
+</section>
+
+<section aria-labelledby="themes-h">
+  <h2 id="themes-h">Two complaints about the same problem can end differently, and the details give a clue</h2>
+  <p>The CFPB sorts complaints into broad problems. I had a language model find finer themes in what people wrote, then compared complaints about the same problem at the same company. <mark>When a fee comes up, money back is 11 <button type="button" class="term" data-tip="If 20 of 100 complaints would usually end in money back, 11 points more means about 31 of 100.">points</button> more common.</mark> When the complaint is about settling a debt, it is 6 points less common.</p>
+  <figure>
+    <figcaption>How much more or less often complaints with each theme end in money back</figcaption>
+    <div id="themes"></div>
+  </figure>
+  <p class="small">These are patterns, not causes: adding a word to a complaint won't change how it ends.</p>
+  <details class="more"><summary>How to read this</summary>
+    <p>Points are percentage points, and n is complaints with that theme, September 2025 to July 2026. A complaint can have several themes. The names come from reading examples and are approximate. Two AI readers checked the theme names against 200 complaints. One name didn't fit and was removed.</p>
+  </details>
+</section>
+<section aria-labelledby="change-h">
+  <h2 id="change-h">Dispute complaints more than doubled, and they're less likely to end in money back</h2>
+  <p>Complaints about purchase disputes rose 122% in two years. What happened to the refunds is easy to miss.</p>
+  <div class="story" id="story">
+    <div class="pin">
+      <figure><figcaption>Complaints ending in money back, by quarter</figcaption><div id="trend" class="chart"></div></figure>
+      <div class="steps">
+        <p><b>Look at every complaint together, and little changed.</b> The share ending in money back went from 20% to 19%.</p>
+        <p><b>Disputes tell a different story.</b> <mark>Their share fell from 35% to 27%</mark>, and it fell at 13 of the 14 companies.</p>
+        <div>
+          <p><b>So why does the overall rate look steady?</b> Disputes end in money back more often than most problems, and they became a bigger part of all complaints. That held the overall rate up.</p>
+          <div class="part"><span>Disputes, first year</span><div><i style="--w:20"></i></div><b>20% of all complaints</b></div>
+          <div class="part"><span>Disputes, latest year</span><div><i style="--w:28"></i></div><b>28%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Refunds became less common for fees, interest and payment problems too.</p>
+  <details class="more"><summary>What could be behind it</summary>
+  <p>People aren't borrowing much more or falling further behind. Card balances at US banks rose only 3%, and the share of card debt that was late slipped from 3.2% to 2.9%.</p>
+  <p>The number of refunded disputes did go up, by 71%, but complaints grew faster. Maybe more people with weaker cases are complaining, or maybe companies got stricter. This data can't say which.</p>
+  </details>
+  <h3 class="sub">More people describe a credit that was taken back</h3>
+  <p>While a dispute is open, a bank often gives the customer a temporary credit. If the merchant wins, the bank takes it back. <mark>6% of published dispute complaints now describe that, up from 2% two years earlier.</mark> The true share is probably higher, because this counts only people who spelled it out.</p>
+</section>
+
+<section aria-labelledby="grew-h">
+  <h2 id="grew-h">Disputes aren't the only thing growing: rewards complaints grew even faster</h2>
+  <p>Everything other than disputes is still 72% of complaints, and it rose 49% in two years. <mark>Rewards complaints rose 134%</mark>, and went up at 12 of the 14 companies. About 20% of them end in money back.</p>
+  <figure>
+    <figcaption>Growth in complaints over two years, for the most common problems</figcaption>
+    <div id="grew"></div>
+  </figure>
+  <details class="more"><summary>What's included</summary>
+    <p>n is complaints in the latest year. Problems with at least 2,000 are shown, except the catch-all "other problem". Complaints about denied applications fell 41% and are now below that line.</p>
+  </details>
+  <p><mark>Credit report errors doubled too</mark>, and a page about refunds can miss them. Only 3% end in money back and 19% in another fix, because what the customer usually wants is a corrected record. The data can't say how much of this is more mistakes and how much is more people filing.</p>
+</section>
+
+<section aria-labelledby="words-h">
+  <h2 id="words-h">Nearly half of dispute complaints now read like formal letters</h2>
+  <p>Many people let the CFPB publish what they wrote. Before ChatGPT launched in late 2022, about 12% of dispute complaints used formal or legal stock phrases such as "I respectfully request" or "failed to conduct". <mark>In the latest year it was 47%.</mark> It rose at every one of the 14 companies.</p>
+  <figure><figcaption>Complaints using formal or legal stock phrases, by quarter</figcaption><div id="words" class="chart"></div></figure>
+  <p>That fits AI help, and copied templates would look the same. <a href="https://arxiv.org/abs/2311.16466">Earlier research</a> put AI-assisted complaints at about 10% by March 2024, across all financial products. This measure can't tell who or what wrote a complaint.</p>
+  <p>What sets disputes apart is the law. <mark>22% now cite one</mark>, usually the <button type="button" class="term" data-tip="The US law that lets cardholders challenge a billing error in writing, and sets deadlines for the bank to answer.">Fair Credit Billing Act</button>, up from 2% two years earlier.</p>
+  <details class="more"><summary>Does this explain the surge?</summary>
+    <p>Only part of it. Other card complaints became more formal too, from 10% to 30%, yet they grew 49% while disputes grew 120%.</p>
+    <p>Years here run September to July. The latest quarter covers June and July 2026 only, and few of those texts are published yet.</p>
+  </details>
+</section>
+
+<section aria-labelledby="peers-h">
+  <h2 id="peers-h">How a dispute ends depends a lot on the company</h2>
+  <p>A purchase dispute ended in money back <mark>56% of the time at Bank of America and 11% at Barclays</mark>. Companies that refund disputes more often also tend to refund other problems more often. That could come from their rules, their customers, or how much they settle before anyone complains.</p>
+  <figure>
+    <figcaption>Purchase dispute complaints that ended in money back</figcaption>
+    <div id="peers"></div>
+  </figure>
+  <p class="small">This is not a quality score. A low rate can mean the company refunds people before they ever complain.</p>
+  <details class="more"><summary>How to read this</summary>
+    <p>n is the number of dispute complaints over three years. It covers only people who complained to the government.</p>
+  </details>
+  <h3 class="sub" id="size-h">For its size, Chase draws the fewest dispute complaints</h3>
+  <p>Bigger banks get more complaints, so raw counts say little. Set against <button type="button" class="term" data-tip="What customers owe on their cards, as each bank reports it to the FDIC.">card balances</button>, <mark>JPMorgan Chase drew about 8 dispute complaints per $1 billion in the latest year, and Goldman Sachs, the bank behind Apple Card, drew 78</mark>. Chase's rate rose 17% in two years. Every other company's rose at least 69%.</p>
+  <figure>
+    <figcaption>Dispute complaints per $1 billion of card balances, and the change over two years</figcaption>
+    <div id="size"></div>
+  </figure>
+  <details class="more"><summary>Where the balances come from, and what happened to Discover</summary>
+    <p>Balances are from bank reports to the FDIC. Navy Federal, a credit union, reports elsewhere. A company whose customers pay in full each month carries small balances for the spending it handles, which pushes its rate up. Discover's bank merged into Capital One's in 2025, and its complaints have been filed under Capital One since April 2026, so the two are combined here. In the chart above, Capital One includes Discover cards from that month on.</p>
+  </details>
+  <details class="more"><summary>Some of the difference is only labeling</summary>
+  <p>Each company chooses how to record an ending. In August 2025, one company's share of disputes recorded as "another fix" <mark>fell from 24% to 3%, while its refunds barely moved</mark> (46% to 44%, comparing three months either side). That looks like a change in recording. Anyone comparing companies on "customers helped" would have seen service collapse.</p>
+  </details>
+</section>
+
+<section id="watch" aria-labelledby="watch-h">
+  <h2 id="watch-h">What to watch every month, and what to look into once</h2>
+  <p>A number is worth monitoring if it has an owner and a limit that makes someone act. Everything else is a question to answer once, usually because a monitored number moved.</p>
+  <figure>
+    <figcaption>Purchase dispute complaints each month, with limits set from the first 12 months</figcaption>
+    <div id="monitor" class="chart"></div>
+  </figure>
+  <p><mark>Two months in a row above the <button type="button" class="term" data-tip="Set from the first 12 months: the average, plus the usual swing from one month to the next.">limit</button> would have raised a flag in May 2025.</mark> The biggest jump came in December 2025, the same month the refund rate broke its own limit. I ran this check after the fact, so it shows how a monitor would work and is no track record. A flag also only says "look", never why.</p>
+  <h3 class="sub">What the alarms turned out to be</h3>
+  <p>I ran a similar check on every company and problem, every month for two years: about 16,500 checks, 17 alarms. About 7 would be expected <a href="#built">by chance alone</a>. The published complaints behind four of them show what happened. <mark>Two were real events. Two were inflated by one message sent many times.</mark></p>
+  <details class="more"><summary>What was behind each of the four</summary>
+  <div class="scroll"><table class="plan">
+    <thead><tr><th scope="col">Alarm</th><th scope="col">Complaints</th><th scope="col">What was behind it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Citi, closed accounts, October and November 2025</th><td>83 and 124, against about 42 and 44 expected</td><td>45 of 116 published complaints name its new Strata Elite card or income checks. None did in the four months before. The <a href="https://www.newser.com/story/376975/citis-new-premium-card-is-causing-some-headaches.html">press reported frozen accounts</a> in mid-October.</td></tr>
+      <tr><th scope="row">American Express, closed accounts, May 2025</th><td>78, against about 20</td><td>28 of 53 mention "misuse", the reason customers say they were given for losing their cards.</td></tr>
+      <tr><th scope="row">American Express, declined cards, January 2025</th><td>41, against about 15</td><td>21 of 32 came from Florida on one day with the same message about unclaimed prepaid cards.</td></tr>
+      <tr><th scope="row">Navy Federal, fees, January 2025</th><td>34, against about 5</td><td>7 of 22 are one message about overdraft fees that cites a CFPB finding against the credit union. Overdrafts are usually a checking account problem, not a card one.</td></tr>
+    </tbody>
+  </table></div>
+  </details>
+  <h3 class="sub">What needs watching</h3>
+  <ul class="ask">
+    <li><b>Every day:</b> disputes close to their legal deadline.</li>
+    <li><b>Every month:</b> complaints per 1,000 accounts, how they end, denied disputes later reversed, and customers who contact the bank again.</li>
+    <li><b>Every quarter:</b> card balances and late payments across the country.</li>
+  </ul>
+  <details class="more"><summary>Why each one needs a limit, and where the data is</summary>
+  <div class="scroll"><table class="plan">
+    <thead><tr><th scope="col">Watch</th><th scope="col">How often</th><th scope="col">Why it needs a limit</th><th scope="col">Where it lives</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Disputes close to their legal deadline</th><td>Daily</td><td>A written billing error notice must be acknowledged within 30 days and resolved within two billing cycles, <a href="https://www.law.cornell.edu/cfr/text/12/1026.13">90 days at most</a>.</td><td>Inside the bank</td></tr>
+      <tr><th scope="row">Complaints per 1,000 accounts, by problem</th><td>Monthly</td><td>Raw counts rise as a bank grows. January ran above the months beside it in all three years, so compare it with last January.</td><td>Inside, with CFPB counts for comparison</td></tr>
+      <tr><th scope="row">How complaints end</th><td>Monthly</td><td>Catches a real change in refunds, and a change in labels that only looks like one.</td><td>CFPB, two months behind while cases close</td></tr>
+      <tr><th scope="row">Denied disputes later reversed</th><td>Monthly</td><td>The closest thing to a direct measure of wrong first answers.</td><td>Inside the bank</td></tr>
+      <tr><th scope="row">Customers who contact the bank again within 30 days</th><td>Monthly</td><td>Shows trouble before it becomes a complaint.</td><td>Inside the bank</td></tr>
+      <tr><th scope="row">Card balances and late payments</th><td>Quarterly</td><td>Tells a bank problem from a problem everyone has.</td><td><a href="https://fred.stlouisfed.org/series/DRCCLACBS">Federal Reserve</a></td></tr>
+    </tbody>
+  </table></div>
+  </details>
+  <details class="more"><summary>What to look into once, when something moves</summary>
+  <ul class="ask">
+    <li><b>What drove the jump in December 2025?</b> Split the new disputes by reason, merchant type, amount and how they arrived. In 2024 the most common reason on general cards was a canceled subscription or other repeat charge, at 40% of disputes in the CFPB's report. That is the first place I would look.</li>
+    <li><b>Did the outcome change, or only the label?</b> Read a sample of cases from before and after.</li>
+    <li><b>Do similar customers get similar answers?</b> Worth a yearly review with compliance, because averages won't show it.</li>
+    <li><b>Did a change work?</b> That takes a fair test, and usually a bigger one than people expect.</li>
+  </ul>
+  </details>
+  <details class="more"><summary>How many calls would a fair test need?</summary>
+    <p>Say a bank changes how some teams handle a problem and wants to know if fewer customers call back within 30 days. Teams are picked at random, and the result is read once, at the planned size.</p>
+  <form class="calc" id="calc" aria-label="Test size calculator">
+        <label>Customers who call again today <output id="o-base"></output><input id="base" type="range" min="5" max="40" value="20" step="1"></label>
+    <label>Smallest drop worth finding <output id="o-drop"></output><input id="drop" type="range" min="1" max="5" value="2" step="0.5"></label>
+    <label>Calls each team takes during the test <output id="o-team"></output><input id="team" type="range" min="100" max="1000" value="300" step="50"></label>
+    <p id="calc-out" aria-live="polite"></p>
+    <p class="small">These are your assumptions, not figures from the complaint data. Uses 80% power, a 5% two-sided error rate, and an intraclass correlation of 0.01, because calls handled by one team resemble each other.</p>
+  </form>
+  </details>
+</section>
+
+<section id="built" aria-labelledby="built-h">
+  <h2 id="built-h">How it's built: AI does the digging, and every finding has to survive a test</h2>
+  <p>An AI agent can turn out findings faster than anyone can check them, so the hard part is deciding which to believe. Research agents such as <a href="https://github.com/openscientist-io/openscientist">OpenScientist</a> are built for long investigations in science. I borrowed the discipline, not the software, and used an AI agent (Claude) to run this analysis under four rules.</p>
+  <ol class="rules">
+    <li><b>Say how it could be wrong first.</b> The phrase list behind the formal-letters finding was fixed before any results came in.</li>
+    <li><b>Try the boring explanation.</b> Longer complaints, a changed mix of companies and more borrowing were each tested as the real cause.</li>
+    <li><b>Try to fool it.</b> The alarm scan was run on data with nothing to find, then on data with a planted jump.</li>
+    <li><b>Read before believing.</b> The four alarms on this page were traced to the complaints behind them. Two turned out to be inflated by one repeated message.</li>
+  </ol>
+  <figure>
+    <figcaption>Alarms raised by the same scan, on real data and on data with nothing to find</figcaption>
+    <div class="co"><span>Real complaints</span><div><i class="ink" style="--w:62"></i><b>17</b></div></div>
+    <div class="co"><span>No real jumps</span><div><i class="told" style="--w:26"></i><b>7</b><span class="was">average of 500 runs</span></div></div>
+  </figure>
+  <p><mark>So about 7 of the 17 alarms could be chance</mark>, which is why each one is a reason to read and not a finding. When a busy month was planted at three times its normal level, the scan caught it 96% of the time. At twice normal it caught 38%, so smaller jumps can slip by.</p>
+  <h3 class="sub">Finding themes in 76,752 complaints</h3>
+  <p>An open language model (Qwen3 Embedding) ran on a laptop and turned each complaint into 1,024 numbers that capture its meaning. A <button type="button" class="term" data-tip="A small network that rewrites those 1,024 numbers as a short list of patterns, so a person can see which ones each complaint uses.">sparse autoencoder</button>, using the <a href="https://arxiv.org/abs/2502.04382">HypotheSAEs</a> method from 2025, then broke those into 512 candidate themes, which still have to be read to see what each one is about. Near-copies were merged first, so a popular template couldn't pass as a theme.</p>
+  <p>The themes were found in the first two years and tested once on the third, by rules written down beforehand. <mark>Of the 30 strongest, 19 held up.</mark> With the outcomes shuffled, none did. When an effect was planted, the test found it 106 times out of 107. The theme chart earlier on this page shows seven of the 19, the ones whose names fit best when the complaints were read again.</p>
+  <figure>
+    <figcaption>How often each method picks the complaint that ended in money back</figcaption>
+    <div id="methods"></div>
+  </figure>
+  <p class="small">Given one complaint that ended in money back and one that didn't, this is how often each method ranks the right one higher. The bars start at 50%, a coin flip.</p>
+  <p><b>Simple word counts did as well as the newer model</b>, and they take seconds where it took most of an hour. For prediction alone I'd use them. The model earns its place by turning 76,752 complaints into a short list of themes to read.</p>
+  <h3 class="sub">The data and the pipeline</h3>
+  <p>The Consumer Financial Protection Bureau publishes every complaint it sends to a company. I took the 20 million rows available on December 24, 2026 and kept the credit card complaints received from September 2023 to August 2026 that had a final outcome, at the 14 card companies with the most. Credit bureaus are filed under the same product, so they come out first. The Federal Reserve adds balances and late payments, the FDIC adds each company's card balances, and the CFPB's separate text archive feeds the writing counts.</p>
+  <p>DuckDB and dbt shape the data. <mark>47 claims behind this page are tested on every build</mark>. If new data makes one untrue, the build stops until the page is rewritten.</p>
+  <h3 class="sub">Defined once, so nobody has to work it out twice</h3>
+  <p><b>The numbers.</b> "Money back rate" has one definition, in the Apache Ossie format, and the build writes the SQL from it. Every chart and sentence that uses the measure gets the same answer. A change is one edit, not a hunt through queries, and the results are worked out once for all of them.</p>
+  <p><b>The charts.</b> Each one has an entry too: the question it answers, the takeaway, the measures and filters behind it, and what to be careful about. The titles on this page come from those entries, and the build writes them with their data and lineage to <a href="charts.json">one small file</a>.</p>
+  <p> <b>The path.</b> Here is one, read from dbt's own record of what each table is built from:</p>
+  <p class="path"><code>CFPB file</code> → <code>stg_card_complaint</code> → <code>fct_complaint_outcome</code> → <code>money_back_rate</code> → <b>two charts</b></p>
+  <p>It works backwards too, so a changed table or measure shows which charts to recheck. A colleague or an AI agent can question the analysis from 19 KB, without starting over from 157 MB of complaint records.</p>
+  <details class="more"><summary>The measures, defined once</summary>
+    <div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Meaning</th><th scope="col">Definition</th><th scope="col">Read with care</th></tr></thead><tbody><tr><th scope="row">Complaints</th><td>Complaints with a final outcome.</td><td><code>SUM(finished)</code></td><td>Follows how many customers an issuer has, so it is never used to compare issuers.</td></tr><tr><th scope="row">Money-back rate</th><td>Share of finished complaints that ended in money back.</td><td><code>SUM(money_back) / NULLIF(SUM(finished), 0)</code></td><td>The company picks the outcome category. Money back can be goodwill, so it does not show the bank was wrong.</td></tr><tr><th scope="row">Other-fix rate</th><td>Share of finished complaints that ended in a fix other than money.</td><td><code>SUM(other_fix) / NULLIF(SUM(finished), 0)</code></td><td>Covers corrected records, restored access and similar. Issuers differ in how readily they use this category.</td></tr><tr><th scope="row">Explanation-only rate</th><td>Share of finished complaints that ended in an explanation only.</td><td><code>SUM(explained) / NULLIF(SUM(finished), 0)</code></td><td>The CFPB finds that mislabeled outcomes most often land here, so it may run high.</td></tr><tr><th scope="row">Share of refunds</th><td>A problem&#x27;s part of all the complaints that ended in money back.</td><td><code>SUM(money_back) / NULLIF(SUM(SUM(money_back)) OVER (PARTITION BY issuer_id, year_index), 0)</code></td><td>Counts refunds, not dollars. The CFPB does not publish the amount.</td></tr><tr><th scope="row">Share of complaints</th><td>A problem&#x27;s part of all finished complaints.</td><td><code>SUM(finished) / NULLIF(SUM(SUM(finished)) OVER (PARTITION BY issuer_id, year_index), 0)</code></td><td>The customer picks the problem from a menu.</td></tr><tr><th scope="row">Like-for-like ratio</th><td>Money back compared with what the same mix of problems gets across all issuers. 1 means the same.</td><td><code>SUM(money_back) / NULLIF(SUM(expected_money_back), 0)</code></td><td>Adjusts for the problem named, not for how strong each case was.</td></tr></tbody></table></div>
+  </details>
+  <details class="more"><summary>The charts, described once</summary>
+    <div class="scroll"><table><thead><tr><th scope="col">Question</th><th scope="col">Takeaway</th><th scope="col">Measures</th><th scope="col">Read with care</th></tr></thead><tbody><tr><th scope="row">How many disputes does a bank settle for each one that becomes a complaint?</th><td>About 3,000 credits for each dispute complaint in 2024, an estimate.</td><td><code>complaints</code><br><code>CFPB card market report 2025</code></td><td>The report and the complaints cover overlapping but different sets of companies.</td></tr><tr><th scope="row">Which problems lead to most of the refunds?</th><td>Five problems are 46% of complaints and 74% of refunds.</td><td><code>volume_share</code><br><code>refund_share</code></td><td>Counts complaints that ended in money back. The amounts aren&#x27;t published.</td></tr><tr><th scope="row">Do people complain most where the most money is?</th><td>No. Interest is the biggest cost and draws the fewest complaints of the three.</td><td><code>complaints</code><br><code>CFPB card market report 2025</code></td><td>Dollars cover large card issuers, complaints the companies on this page.</td></tr><tr><th scope="row">Whose money is a refund?</th><td>Usually the merchant&#x27;s for 38 of 100, the bank&#x27;s own for 29.</td><td><code>refund_share</code></td><td>Grouped by type of problem. The data doesn&#x27;t say who paid in any single case.</td></tr><tr><th scope="row">Is money back becoming less common?</th><td>For disputes, yes, from 35% to 27% a year. The overall rate hides it.</td><td><code>money_back_rate</code></td><td>Can&#x27;t separate stricter companies from weaker cases.</td></tr><tr><th scope="row">What else is growing besides disputes?</th><td>Rewards complaints rose 134%, faster than disputes.</td><td><code>complaints</code></td><td>More complaints can mean more problems or more people filing.</td></tr><tr><th scope="row">Are complaints being written differently?</th><td>Stock phrases went from 16% to 47% of dispute complaints in two years.</td><td><code>CFPB complaint text archive, counted by ingest/wording.py</code></td><td>Can&#x27;t tell who or what wrote a complaint.</td></tr><tr><th scope="row">Does the company change how a dispute ends?</th><td>Yes, from 11% at Barclays to 56% at Bank of America.</td><td><code>money_back_rate</code><br><code>complaints</code></td><td>Not a quality score. A company may refund people before they ever complain.</td></tr><tr><th scope="row">Which companies draw the most dispute complaints for their size?</th><td>JPMorgan Chase the fewest at 8, Goldman Sachs the most at 78.</td><td><code>fct_dispute_by_size.disputes_per_bn</code></td><td>Customers who pay in full carry small balances, which pushes a company&#x27;s rate up.</td></tr><tr><th scope="row">Would a simple monthly check have caught the rise?</th><td>Yes, in May 2025, before the biggest jump in December 2025.</td><td><code>complaints</code></td><td>Run after the fact, so it is no track record.</td></tr><tr><th scope="row">How many alarms could be chance?</th><td>About 7 of 17.</td><td><code>fct_jump.flagged</code></td><td>Depends on how the calm data copies ordinary month-to-month noise.</td></tr><tr><th scope="row">Among similar complaints, which details go with a refund?</th><td>A fee, 11 points more often. Settling a debt, 6 points less often.</td><td><code>text/confirm.py, on the CFPB&#x27;s published complaint text</code></td><td>A pattern, not a cause. Theme names are approximate.</td></tr><tr><th scope="row">Does reading the text help, and does a newer model beat counting words?</th><td>The text helps. Word counts do as well as the language model.</td><td><code>text/confirm.py, on the CFPB&#x27;s published complaint text</code></td><td>Better than a guess, well short of predicting any one complaint.</td></tr></tbody></table></div>
+  </details>
+  <details class="more"><summary>What this data can't tell you</summary>
+    <ul>
+      <li>Whether the bank was wrong. Money back can be goodwill, and the company chooses which outcome to report.</li>
+      <li>How much was refunded or how long it took. Neither is published for each complaint.</li>
+      <li>What typical customers go through. Few people complain to a regulator, and those who do are not a random group.</li>
+      <li>Whether the latest months compare cleanly. In June 2026 the CFPB <a href="https://www.consumerfinancemonitor.com/2026/06/25/cfpb-announces-major-overhaul-of-consumer-complaint-system-a-shift-toward-integrity-standardization-and-statutory-compliance/">revised its guidance</a> on outcome categories, including "another fix", and added identity checks.</li>
+      <li>Who had already called. In the CFPB's <a href="https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf">2025 report</a>, 93% of card complaints came from people who said they had tried the company first. That total includes complaints about credit bureaus, which I removed, and it can't be checked complaint by complaint.</li>
+    </ul>
+  </details>
+  <p class="links"><a href="https://github.com/NakhG/card-complaints">Code on GitHub</a><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">The CFPB complaint database</a></p>
+</section>
+</main>
+
+<footer><p>Built by <a href="https://nakhg.github.io/">George Nakhleh</a>. I turn messy data into answers a company can act on, and build the systems that keep those answers coming.</p></footer>
+<div id="tip" role="status" hidden></div>
+<script id="data" type="application/json">{"themes":[{"name":"A fee was charged","points":11,"n":2721},{"name":"Waiving a fee or interest","points":9,"n":601},{"name":"Late fee or late payment","points":8,"n":2458},{"name":"A paper check","points":8,"n":1022},{"name":"A card benefit","points":7,"n":501},{"name":"Settling a debt","points":-6,"n":332},{"name":"Interest rates or charges","points":-6,"n":512}],"methods":[{"name":"Problem and company only","right":75},{"name":"Plus word counts","right":79},{"name":"Plus language model","right":78},{"name":"Plus themes","right":78}],"grew":[{"name":"Rewards","rise":134,"n":2687,"focus":true},{"name":"Purchase dispute not resolved","rise":122,"n":19716,"focus":false},{"name":"Credit report errors","rise":107,"n":6520,"focus":true},{"name":"Too much interest","rise":82,"n":2519,"focus":false},{"name":"Company closed the account","rise":79,"n":4499,"focus":false},{"name":"Promotional terms not honored","rise":74,"n":2162,"focus":false},{"name":"Charge the customer didn't make","rise":54,"n":4504,"focus":false},{"name":"Fees","rise":53,"n":4640,"focus":false},{"name":"Payment processing","rise":13,"n":3321,"focus":false},{"name":"Card opened without consent","rise":7,"n":3911,"focus":false}],"size":[{"name":"JPMorgan Chase","rate":8,"change":1},{"name":"U.S. Bank","rate":13,"change":6},{"name":"American Express","rate":15,"change":8},{"name":"Capital One and Discover","rate":16,"change":10},{"name":"Bank of America","rate":18,"change":11},{"name":"Wells Fargo","rate":18,"change":9},{"name":"Synchrony","rate":20,"change":11},{"name":"Citi","rate":21,"change":12},{"name":"TD Bank","rate":23,"change":13},{"name":"Barclays","rate":23,"change":10},{"name":"Bread Financial","rate":26,"change":11},{"name":"Goldman Sachs","rate":78,"change":42}],"stakes":[{"name":"Interest charged","billions":160,"complaints":1500},{"name":"Fees paid","billions":31.3,"complaints":3400},{"name":"Purchases disputed","billions":9.8,"complaints":9200}],"calls":[{"id":"fees","name":"Fees","of100":[41,4,55]},{"id":"opened_without_consent","name":"Card opened without consent","of100":[3,40,57]},{"id":"purchase_dispute","name":"Purchase dispute not resolved","of100":[30,5,65]},{"id":"application_denied","name":"Application denied","of100":[0,8,92]},{"id":"rewards","name":"Rewards","of100":[19,14,67]}],"five":[{"name":"Purchase dispute not resolved","refunds":37,"volume":24},{"name":"Fees","refunds":14,"volume":7},{"name":"Charge the customer didn't make","refunds":11,"volume":6},{"name":"Payment processing","refunds":7,"volume":6},{"name":"Too much interest","refunds":5,"volume":4}],"five_by_issuer":[61,62,66,69,73,73,74,74,74,76,77,79,89,89],"lanes":{"settle":{"refunds":36,"volume":26,"problems":[{"name":"Fees","n":11316,"of100":[41,4,55]},{"name":"Payment processing","n":9354,"of100":[23,8,69]},{"name":"Too much interest","n":5883,"of100":[28,5,67]},{"name":"Rewards","n":5459,"of100":[19,14,67]},{"name":"Promotional terms not honored","n":4896,"of100":[19,10,71]},{"name":"Unexpected rate increase","n":2026,"of100":[20,5,75]},{"name":"Bill never received","n":1392,"of100":[19,14,67]},{"name":"Balance transfer","n":1383,"of100":[25,8,67]}]},"investigate":{"refunds":50,"volume":38,"problems":[{"name":"Purchase dispute not resolved","n":39348,"of100":[30,5,65]},{"name":"Card opened without consent","n":11525,"of100":[3,40,57]},{"name":"Charge the customer didn't make","n":10661,"of100":[34,8,58]},{"name":"Overcharged by a merchant","n":1360,"of100":[28,5,67]},{"name":"Card sent without applying","n":1029,"of100":[2,49,49]}]},"correct":{"refunds":4,"volume":14,"problems":[{"name":"Card won't work for purchases","n":4550,"of100":[6,15,79]},{"name":"Credit report: wrong account status","n":3052,"of100":[4,21,75]},{"name":"Credit report: wrong account details","n":2681,"of100":[3,19,78]},{"name":"Credit report: error not fixed","n":2522,"of100":[5,21,74]},{"name":"Can't close the account","n":2277,"of100":[19,24,57]},{"name":"Credit report: someone else's information","n":2064,"of100":[1,30,69]},{"name":"Privacy","n":1202,"of100":[5,24,71]},{"name":"Credit report: improper use","n":939,"of100":[0,20,80]}]},"explain":{"refunds":4,"volume":14,"problems":[{"name":"Company closed the account","n":10803,"of100":[6,10,84]},{"name":"Application denied","n":5193,"of100":[0,8,92]},{"name":"Confusing advertising","n":3192,"of100":[14,11,75]},{"name":"Credit limit change refused","n":2367,"of100":[2,7,91]},{"name":"Application delayed","n":981,"of100":[3,13,84]}]}},"quarters":[{"q":1,"stock":15.6,"stock_other":11.8,"all":19.7,"dispute":33.2,"disputes":2071},{"q":2,"stock":17.6,"stock_other":14.8,"all":20.4,"dispute":35.8,"disputes":2235},{"q":3,"stock":15.3,"stock_other":14.5,"all":20.3,"dispute":35.2,"disputes":2354},{"q":4,"stock":16.5,"stock_other":15.4,"all":20.7,"dispute":34.5,"disputes":2223},{"q":5,"stock":21.8,"stock_other":19.5,"all":19.6,"dispute":33.5,"disputes":2300},{"q":6,"stock":21.0,"stock_other":18.7,"all":19.5,"dispute":33.6,"disputes":2551},{"q":7,"stock":31.0,"stock_other":21.1,"all":18.3,"dispute":30.3,"disputes":2650},{"q":8,"stock":34.3,"stock_other":23.8,"all":18.4,"dispute":31.6,"disputes":3248},{"q":9,"stock":39.8,"stock_other":27.7,"all":18.2,"dispute":28.7,"disputes":3406},{"q":10,"stock":46.3,"stock_other":28.5,"all":18.8,"dispute":25.9,"disputes":5210},{"q":11,"stock":51.2,"stock_other":33.5,"all":18.8,"dispute":26.3,"disputes":5713},{"q":12,"stock":50.3,"stock_other":29.8,"all":18.9,"dispute":26.7,"disputes":5387}],"monitor":{"counts":[623,768,680,712,750,773,818,760,776,709,743,771,723,829,748,818,911,822,827,885,938,1004,1211,1033,1128,1079,1199,1616,1964,1630,1915,1985,1813,1714,1770,1903],"lo":601,"hi":879,"flag":21,"jump":28},"trend_years":[35,27],"peers":[{"name":"Bank of America","rate":56,"n":3485},{"name":"Citi","rate":44,"n":7103},{"name":"Bread Financial","rate":42,"n":981},{"name":"Goldman Sachs","rate":41,"n":3079},{"name":"TD Bank","rate":36,"n":628},{"name":"Synchrony","rate":28,"n":3533},{"name":"American Express","rate":27,"n":3146},{"name":"Capital One","rate":22,"n":5773},{"name":"Navy Federal","rate":17,"n":769},{"name":"Wells Fargo","rate":17,"n":2113},{"name":"JPMorgan Chase","rate":17,"n":4321},{"name":"U.S. Bank","rate":16,"n":880},{"name":"Discover","rate":12,"n":1888},{"name":"Barclays","rate":11,"n":1649}]}</script>
+<script src="app.js"></script>
+</body>
+</html>

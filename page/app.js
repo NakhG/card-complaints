@@ -43,6 +43,8 @@
   const ended = ([m, f, t]) => `${m} money back\n${f} another fix\n${t} explanation only`;
 
   // The calls.
+  // The game asks for a guess before showing the answer, because a number that surprises you is easier
+  // to remember. The quotes are written for the page; the outcomes are real.
   const LINES = {
     fees: "I paid on time and you still charged me a late fee. I've called about it already.",
     opened_without_consent: "There's a card in my name that I never opened. I want it gone.",
@@ -65,6 +67,8 @@
     if (of100) g.classList.add("reveal");
     return g;
   };
+  // One call: guess, reveal, score. The answer's space is reserved from the start so the page doesn't
+  // jump.
   const round = (i, focus) => {
     const c = D.calls[i];
     const out = el("output", { text: "50 of 100", for: "g" });
@@ -121,6 +125,8 @@
   };
 
   // How 100 complaints ended, as one bar.
+  // One bar per problem with all three endings, so a low refund rate can't hide that people got another
+  // kind of fix.
   const problem = (name, of100, n) => {
     const bar = el("div", { class: "stack", tabindex: 0, role: "img", "aria-label": `${name}: ${ended(of100).replace(/\n/g, ", ")}` });
     ["money", "fix", "told"].forEach((k, j) => { if (of100[j]) bar.append(el("i", { class: k, style: `flex:${of100[j]} 0 0` })); });
@@ -214,6 +220,9 @@
 
   // Quarterly charts.
   const label = (q) => { const m = 8 + (q - 1) * 3; return new Date(2023, m, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" }); };
+  // Shared drawing for the two quarterly charts. Hand-written SVG and no chart library: the page stays
+  // small, and labels can sit on the lines where a legend would make readers look back and forth. Arrow
+  // keys and touch work as well as a mouse.
   const lines = (node, series, max, step, fmt, W, about, years) => {
     const H = 260, L = 44, R = series.length > 1 ? 122 : 14, T = 12, B = 30, Q = D.quarters;
     const x = (i) => L + (i * (W - L - R)) / (Q.length - 1), y = (v) => H - B - (v * (H - T - B)) / max;
@@ -267,6 +276,8 @@
   }));
 
   // Monthly counts against limits set from the first year.
+  // Intent: show how a monitor thinks. The usual range is drawn first, then the flag, then the jump, so
+  // the reader sees that the warning came before the event.
   const monitor = (node, W) => {
     const { counts, lo, hi, flag } = D.monitor, H = 280, L = 46, R = 14, T = 14, B = 30, max = 2000;
     const x = (i) => L + (i * (W - L - R)) / (counts.length - 1), y = (v) => H - B - (v * (H - T - B)) / max;
@@ -301,7 +312,7 @@
     };
   };
 
-  // Reveals: a chart waits, plays once when half of it has been in view for a moment, and then stays put.
+  // Reveals: a chart waits, plays once when a quarter of it has been in view for a moment, and then stays put.
   const moves = {}, seen = new Set();
   const bars = $("stakes");
   moves.stakes = { wait: () => bars.classList.add("wait"), play: () => { bars.classList.add("go"); bars.classList.remove("wait"); }, show: () => bars.classList.remove("wait") };
@@ -326,6 +337,8 @@
 
   // The pinned chart: at set points the text swaps and the chart points to what it says. It works the same in both directions.
   const story = $("story"), pin = story.querySelector(".pin"), steps = [...story.querySelector(".steps").children];
+  // Steps, not scrubbing: tying the chart to every pixel of scroll makes the reader do the animating.
+  // Short screens and reduced motion get the plain version.
   const pace = () => {
     const on = !still.matches && innerHeight >= 620;
     story.classList.toggle("pinned", on);
@@ -357,6 +370,9 @@
 
   // Test size: two proportions, inflated because calls in one team resemble each other.
   const ICC = 0.01;
+  // Intent: show why a test on call teams needs more calls than people expect. Method: the standard
+  // two-rate sample size, times an allowance for calls in the same team resembling each other (a
+  // typical assumed value, not measured here).
   const size = () => {
     const p = $("base").value / 100, d = $("drop").value / 100, m = +$("team").value, q = p - d;
     $("o-base").textContent = `${$("base").value}%`;

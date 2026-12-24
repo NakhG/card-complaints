@@ -61,6 +61,8 @@ def rows(sql):
 held = []
 
 
+# The page's safety catch. A claim is a sentence the page depends on, written as a test. Alternative:
+# footnote the date and hope the wording still fits, which is how dashboards go stale.
 def claim(true, text):
     if not true:
         raise SystemExit(f"This claim no longer holds, so rewrite the page: {text}")
@@ -81,6 +83,8 @@ def hundred(r):
     return out
 
 
+# Everything below reads from the one metric table. No rate is defined here, only picked out, compared
+# or rounded.
 metrics = rows("select m.*, p.plain_name, p.lane as problem_lane from complaint_metrics m left join dim_problem p using (problem_id)")
 cut = lambda name: [r for r in metrics if r["cut"] == name]  # noqa: E731
 
@@ -104,6 +108,8 @@ peers = {p: sorted(float(r["money_back_rate"]) for r in cut("issuer_problem")
                    if r["problem_id"] == p and r["complaints"] >= PEER_FLOOR) for p in five}
 
 print("claims")
+# Intent: show that the five leading problems are a pattern and not one year or one large bank. Method:
+# check the order in each year, and their share at every company.
 for y in (1, 2, 3):
     own = sorted((r for r in cut("problem_year") if r["year_index"] == y), key=lambda r: -r["refund_share"])
     claim([r["problem_id"] for r in own[:5]] == five, f"the same five problems lead refunds, in the same order, in year {y}")
@@ -122,6 +128,9 @@ def ranks(xs):
     return [sorted(xs).index(x) for x in xs]
 
 
+# Is a low dispute refund rate about disputes, or about the company? Rank companies on disputes and on
+# everything else, then compare the two orders. A high match suggests company policy or labeling, which
+# is why the page doesn't call it a quality score.
 own_rate, rest_rate = [], []
 for i in issuers:
     mine = [r for r in cut("issuer_problem") if r["issuer_id"] == i]
@@ -140,6 +149,8 @@ claim((COMPANY[names[ends[-1]["issuer_id"]]], COMPANY[names[ends[0]["issuer_id"]
 snap = json.loads((DATA / "raw" / "snapshot.json").read_text())
 day = datetime.date.fromisoformat(snap["downloaded"])
 model, ds = catalog.load(ROOT / "metrics" / "complaint_outcomes.ossie.yaml")
+# Every number the text can use, already rounded. Rounding in one place keeps a sentence and its chart
+# from disagreeing by a point.
 N = {
     "complaints": f"{round(total['complaints'], -3):,}",
     "issuers": len(issuers),
@@ -170,6 +181,9 @@ month_name = lambda i: f"{datetime.date(2023 + (i + 7) // 12, (i + 7) % 12 + 1, 
 disputes_by_month = sorted((r for r in cut("problem_month") if r["problem_id"] == "purchase_dispute"), key=lambda r: r["month_index"])
 
 
+# Limits come from the average month-to-month change, a standard control chart, which works on a series
+# that drifts. A plain average with two standard deviations would let the trend widen its own limits.
+# Two months in a row trades a month of speed for fewer false alarms.
 def monitor(xs, base=12):
     moves = [abs(b - a) for a, b in zip(xs[:base], xs[1:base])]
     mid, reach = statistics.mean(xs[:base]), 2.66 * statistics.mean(moves)
@@ -185,6 +199,8 @@ jump = max(range(12, 36), key=lambda i: counts[i] - counts[i - 1]) + 1
 claim(month_name(v_flag) == "May 2025" and month_name(r_flag) == "December 2025" and month_name(jump) == "December 2025", "volume flags in May 2025, the refund rate in December 2025, the month of the biggest jump")
 all_months = {r["month_index"]: r["complaints"] for r in cut("month")}
 claim(all(all_months[i] > max(all_months[i - 1], all_months[i + 1]) for i in (5, 17, 29)), "January is above December and February in all three years")
+# The company picks the outcome label, so check whether a change in labeling could pass for a change in
+# treatment.
 shift = rows("select * from fct_label_shift")[0]
 claim(shift["other_fix_before"] - shift["other_fix_after"] > 0.15 and abs(shift["money_back_before"] - shift["money_back_after"]) < 0.05, "one company's label shifted while its refunds held")
 
@@ -256,7 +272,8 @@ N.update({
     "chase_growth": pct(growth["JPMorgan Chase"]), "others_growth": pct(min(v for g, v in growth.items() if g != "JPMorgan Chase")),
 })
 
-# The alarm scan. What each alarm turned out to be was read by hand from the published text.
+# The alarm scan. The page explains a few alarms from the complaints behind them, so the build stops if
+# any of those alarms is no longer raised.
 scan = db.sql("select count(*), count(*) filter (flagged) from fct_jump").fetchall()[0]
 alarm = {(c.split()[0], p, m): (n, e) for c, p, m, n, e in db.sql("select company, problem_id, month_index, n, expected from fct_jump where flagged").fetchall()}
 SHOWN = [("AMERICAN", "card_declined", 17), ("NAVY", "fees", 17), ("AMERICAN", "closed_by_company", 21), ("CITIBANK,", "closed_by_company", 26), ("CITIBANK,", "closed_by_company", 27)]
@@ -276,6 +293,8 @@ by_dollars = sorted(MARKET, key=lambda p: -MARKET[p])
 claim(by_dollars == sorted(in_2024, key=in_2024.get), "the more dollars a problem covers, the fewer complaints it draws")
 claim(5.5 < in_2024["purchase_dispute"] / in_2024["interest"] < 6.5, "disputes draw about six times the complaints of interest")
 # The report gives no count of credits, so it is dollars credited over average credit, by card type.
+# Built up from parts because the report gives no count. The parts are checked against the report's own
+# total before the estimate is used.
 credited = {k: MARKET["purchase_dispute"] * DISPUTED_SHARE[k] * CREDITED_SHARE[k] for k in AVERAGE_CREDIT}
 claim(abs(sum(credited.values()) - CREDITED) < 0.15, "the report's parts add up to its total of dispute credits")
 credit_count = sum(credited[k] * 1e9 / AVERAGE_CREDIT[k] for k in credited)
@@ -294,6 +313,8 @@ N.update({
     "refunded_disputes": f"{round(sum(credits.values()), -2):,.0f}", "refund_dollars": f"{refund_dollars:.1f}",
 })
 # What grew, year one to year three. Credit report problems are many small categories, so they are one group here.
+# Intent: disputes are the headline, so check what they might be hiding. Method: growth for every
+# sizable problem, then whether one company explains it.
 kinds = {}
 for r in cut("issuer_problem_year"):
     k = kinds.setdefault("report" if r["problem_id"].startswith("report_") else r["problem_id"], {1: 0, 2: 0, 3: 0, "by": {}})
@@ -333,6 +354,8 @@ N.update({"texts": f"{found['complaints']:,}", "themes_short": len(theme), "them
           "themes_shown": {7: "seven"}[len(THEMES)]})
 
 # Who usually pays for a refund, by type of problem. Anything not listed is unclear.
+# A judgment, stated openly: who normally bears the cost for each type of problem. The file doesn't say
+# who paid, so anything uncertain goes to unclear.
 PAYS = {
     "merchant": ["purchase_dispute", "overcharged"],
     "bank": ["fees", "interest", "rewards", "promo_not_received", "rate_increase", "balance_transfer", "cash_advance", "add_ons", "convenience_check"],
@@ -382,6 +405,8 @@ manifest = json.loads((ROOT / "dbt" / "target" / "manifest.json").read_text(enco
 tables = {n["name"]: n for n in manifest.values() if n["resource_type"] in ("model", "seed")}
 
 
+# Lineage is read from dbt's own record. A diagram drawn by hand would be out of date after the next
+# change.
 def parents(name):
     n = tables[name]
     if n["resource_type"] == "seed":
@@ -399,6 +424,8 @@ def path_of(name, seen=None):
     return seen
 
 
+# Tie each chart to its measures and every table behind them. A chart that names a missing measure stops
+# the build.
 model_of = catalog.ext(model)["dbt_model"]
 for c in charts:
     behind = {}
@@ -427,6 +454,8 @@ for c in charts:
 claim(set(used_by["raw/cards.parquet"]) == {c["id"] for c in charts if c["built_from"]} and "size" in used_by["raw/fdic_cards.csv"], "every chart built from tables traces back to a downloaded file")
 N["claims"] = len(held)
 N["rate_charts"] = {2: "two", 3: "three", 4: "four"}[len(used_by["money_back_rate"])]
+# The analysis as data: a colleague or an AI agent can ask what a chart means, or what a change would
+# touch, without opening the raw files.
 book = json.dumps({"about": "Every chart on the page: question, takeaway, measures, filters, caveat and plotted numbers.",
                    "window": "Complaints received September 2023 to August 2026, 14 card companies", "downloaded": N["downloaded"],
                    "measures": measures, "used_by": dict(sorted(used_by.items())), "claims_tested": held, "charts": charts}, ensure_ascii=False, separators=(",", ":"))
@@ -437,6 +466,7 @@ chart_table = "".join(
         html.escape(c["question"]), html.escape(c["takeaway"]), "<br>".join(f"<code>{html.escape(m.removeprefix('source: '))}</code>" for m in c["measures"]), html.escape(c["caveat"]))
     for c in charts)
 text = (PAGE / "index.html").read_text(encoding="utf-8")
+# Fail on a missing number here, so a reader never sees an empty placeholder.
 unknown = set(re.findall(r"\{\{(\w+)\}\}", text)) - set(N) - {"catalog", "data", "chart_table"}
 if unknown:
     raise SystemExit(f"page/index.html asks for unknown numbers: {sorted(unknown)}")

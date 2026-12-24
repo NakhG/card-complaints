@@ -14,6 +14,9 @@ import torch
 from sentence_transformers import SentenceTransformer
 
 DATA = pathlib.Path(os.environ["CC_DATA_DIR"]) / "text"
+# A small open model, run locally: free to rerun, complaint text stays on this computer, and a pinned
+# revision gives the same model each time. A hosted model might read a little better, but would cost
+# money on every rerun.
 MODEL, REVISION = "Qwen/Qwen3-Embedding-0.6B", "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
 MAX_TOKENS, TOKENS_PER_BATCH, CHUNK = 512, int(os.environ.get("BATCH_TOKENS", 5000)), 4096
 
@@ -29,6 +32,8 @@ model.max_seq_length = MAX_TOKENS
 parts = DATA / "parts"
 parts.mkdir(exist_ok=True)
 start, done, out = time.time(), 0, np.zeros((len(text), 1024), dtype=np.float16)
+# Work in saved chunks, so a crash costs one chunk and not the whole run. The batch size shrinks as
+# texts get longer, which keeps memory level on a small graphics card.
 for c in range(0, len(order), CHUNK):
     part, idx = parts / f"{c}.npy", order[c:c + CHUNK]
     if not test and part.exists():

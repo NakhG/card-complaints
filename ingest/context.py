@@ -16,6 +16,9 @@ SERIES = {
     "DRCCLACBS": "Share of credit card loans past due at US commercial banks, percent, quarterly",
 }
 
+# Intent: test the dull explanation first. If balances or late payments had grown as fast as disputes,
+# the rise would only be more borrowing. Method: two national series, enough to rule that out but not to
+# explain any one company.
 for name, meaning in SERIES.items():
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={name}&cosd=2023-07-01"
     text = urllib.request.urlopen(url, timeout=30).read().decode()

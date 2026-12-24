@@ -31,6 +31,9 @@ def ext(obj):
     return {}
 
 
+# Refuse a bad definition before it becomes a number: valid format, unique names, known cuts, and a
+# caveat, range and evidence grade on every metric. The caveat is required so that it travels with the
+# number.
 def load(path):
     model = yaml.safe_load(path.read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8"))).validate(model)
@@ -57,6 +60,9 @@ def load(path):
     return model, ds
 
 
+# Intent: one definition per metric at every level of detail. Method: write one block of SQL per cut and
+# stack them, so a rate is always recomputed from counts. Averaging rates that were already computed
+# would weight a small company the same as a large one.
 def generate(path, model, ds):
     dims = [(f["name"], f.get("datatype")) for f in ds["fields"] if "dimension" in f]
     ref = ds["source"].split(".")[-1]
@@ -95,6 +101,8 @@ def main():
         model, ds = load(path)
         target = MARTS / f"{ext(model)['dbt_model']}.sql"
         sql = generate(path, model, ds)
+        # The build runs --check, so an edit made straight to the generated SQL fails instead of
+        # drifting from the definition.
         if "--check" in sys.argv:
             current = target.read_text(encoding="utf-8") if target.exists() else ""
             if current.replace("\r\n", "\n") != sql:

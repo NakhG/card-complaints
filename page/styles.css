@@ -9,6 +9,9 @@ mark{background:linear-gradient(transparent 8%,var(--marker) 8% 92%,transparent 
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
 .top,section,footer{max-width:860px;margin:0 auto;padding:0 24px}
 .top{padding-top:24px;display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;font-size:14px}.brand{font-weight:700;text-decoration:none}.top nav{display:flex;gap:20px;color:var(--soft)}.top a{padding:4px 0}
+/* Glyphs hang in the left margin so headers keep one clean edge; on narrow screens they sit above the header. */
+h2{position:relative}.glyph{display:block;width:30px;height:30px;margin-bottom:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.glyph .dot,symbol .dot{fill:currentColor;stroke:none}
+@media(min-width:1000px){.glyph{position:absolute;left:-50px;top:-2px;margin:0}}
 section{padding-top:72px}.hero{padding-top:64px}.lede{margin-top:20px}
 .short{font-size:16px;margin-top:36px}.points{margin:8px 0 0;padding-left:1.3em;max-width:62ch}.points li{margin-top:10px;padding-left:4px}.points a{font-weight:700;text-decoration:none}.points a:hover{text-decoration:underline}
 .key{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--soft)}.key li{display:flex;align-items:center;gap:7px}.key i{width:11px;height:11px;border-radius:50%;flex:none}

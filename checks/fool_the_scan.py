@@ -27,6 +27,8 @@ raw = db.sql("""
     group by all""").fetchall()
 cells = sorted({(c, p) for c, p, _, _ in raw})
 row = {k: i for i, k in enumerate(cells)}
+# Every company and problem as a row, every month as a column. Months with no complaints stay as zeros,
+# since a quiet month is information too.
 real = np.zeros((len(cells), 36))
 for c, p, m, n in raw:
     real[row[c, p], m - 1] = n
@@ -47,6 +49,7 @@ def expect(x):
     return expected, spread, (now >= 15) & (now >= 1.8 * expected) & ((now - expected) / np.sqrt(expected * spread) >= 4)
 
 
+# Prove the numpy copy is the same rule before trusting anything it says about the rule.
 mine = {(*cells[i], int(m) + 13) for i, m in zip(*np.nonzero(expect(real)[2]))}
 theirs = set(db.sql("select company, problem_id, month_index from fct_jump where flagged").fetchall())
 if mine != theirs:
@@ -67,6 +70,8 @@ def noise_of(keep):
     return np.maximum(1, np.average((real - calm) ** 2 / np.maximum(calm, .5), axis=1, weights=keep) * 7 / 6)[:, None]
 
 
+# Noise wider than Poisson: complaints arrive in clusters, and plain Poisson noise would make the scan
+# look better than it is.
 def draw(noise):
     lam = np.where(noise > 1.001, rng.gamma(np.maximum(calm, 1e-9) / np.maximum(noise - 1, 1e-3), np.maximum(noise - 1, 1e-3)), calm)
     return rng.poisson(lam).astype(float)
@@ -76,6 +81,8 @@ def draw(noise):
 false = [int(expect(draw(noise_of(np.ones_like(real))))[2].sum()) for _ in range(RUNS)]
 false_low = [int(expect(draw(noise_of(~jumped)))[2].sum()) for _ in range(RUNS)]
 
+# Intent: learn what the scan misses, not only what it gets wrong. Method: raise one ordinary month to
+# two or three times its expected level in a busy enough cell, and count how often the rule notices.
 expected, _, flagged = expect(real)
 busy = np.argwhere((expected >= 10) & ~flagged)
 caught = {}

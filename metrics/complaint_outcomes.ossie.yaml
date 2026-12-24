@@ -18,6 +18,8 @@ custom_extensions:
   - vendor_name: CARD_COMPLAINTS
     data: '{"dbt_model":"complaint_metrics","floor":100,"cuts":{"all":[],"year":["year_index"],"quarter":["quarter_index"],"problem_quarter":["problem_id","quarter_index"],"month":["month_index"],"problem_month":["problem_id","month_index"],"lane":["lane"],"problem":["problem_id"],"problem_year":["problem_id","year_index"],"issuer":["issuer_id"],"issuer_problem":["issuer_id","problem_id"],"issuer_problem_year":["issuer_id","problem_id","year_index"],"card_type_problem":["card_type","problem_id"],"older_problem":["older_customer","problem_id"]}}'
 
+# The one table every measure reads from. Its columns are counts, so any measure can be recomputed at
+# any cut.
 datasets:
   - name: complaint_outcome
     source: main.fct_complaint_outcome

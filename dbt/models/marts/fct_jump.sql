@@ -11,6 +11,8 @@ with cell as (
     join {{ ref('dim_problem') }} p using (issue, sub_issue)
     group by all
 ),
+-- Fill in months with no complaints. Without them, a problem that appears from nowhere would have no
+-- history to stand out from.
 grid as (
     select k.company, k.problem_id, m.month_index, coalesce(cell.n, 0) as n
     from (select distinct company, problem_id from cell) k
@@ -26,6 +28,8 @@ past as (
     from near
     window w as (partition by company, problem_id order by month_index rows between 12 preceding and 1 preceding)
 ),
+-- Three conditions together: enough complaints to matter, a big enough multiple, and outside the usual
+-- swing. A multiple alone would flag 1 complaint becoming 3.
 scored as (
     select company, problem_id, month_index, n,
         greatest(usual, 0.5) * greatest(1, others / greatest(others_usual, 1)) as expected,

@@ -12,6 +12,8 @@ with bank as (
     where q < date '2026-09-01'
     group by all
 ),
+-- Balances stand in for size because account counts aren't public. A bank with many small accounts
+-- could look better or worse on a per-account basis.
 balance as (
     select size_group, year_index, avg(loans) as balance_bn, count(*) as quarters from bank group by all
 ),

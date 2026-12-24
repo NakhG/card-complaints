@@ -28,6 +28,7 @@ DATA = pathlib.Path(os.environ["CC_DATA_DIR"]) / "text"
 EXPLORE, SHORTLIST, MIN_SHARE = 24, 30, 0.01
 
 
+# Lock the last year's outcomes at load time. Overwriting them means a mistake further down can't peek.
 def load():
     d = pd.read_parquet(DATA / "complaints.parquet")
     d["cell"] = d.problem_id + "|" + d.company
@@ -35,6 +36,9 @@ def load():
     return d, np.load(DATA / "embeddings.npy").astype(np.float32)
 
 
+# Intent: themes a person can read. An embedding predicts but can't be read; a sparse autoencoder allows
+# only a few features per complaint, so each one tends to mean one thing. Clustering would force every
+# complaint into a single theme.
 def fit_sae(x, m, k, seed=0):
     torch.manual_seed(seed)
     hold = np.random.default_rng(seed).random(len(x)) < 0.1
@@ -43,6 +47,8 @@ def fit_sae(x, m, k, seed=0):
     return sae, past
 
 
+# What the CFPB's own categories already say: problem, company and product. Every method has to beat
+# this to be worth the trouble.
 def categories(d, fit_on):
     cols = ["problem_id", "company", "product", "cell"]
     return OneHotEncoder(handle_unknown="ignore", min_frequency=20).fit(d[fit_on][cols]).transform(d[cols]).tocsr()
@@ -53,6 +59,8 @@ def auc(x, y, train, check, c=1.0):
     return roc_auc_score(y[check], m.predict_proba(x[check])[:, 1])
 
 
+# Intent: does the wording matter beyond the problem and the company? Comparing all complaints at once
+# would mostly rediscover that fees get refunded more often than denied applications.
 def within_cell(on, y, cell):
     """Difference in money-back rate with the theme on or off, inside each problem and company. Robust error."""
     on, y = on.astype(float), y.astype(float)
@@ -67,6 +75,8 @@ def within_cell(on, y, cell):
     return effect, np.sqrt((a * a * (b - effect * a) ** 2).sum()) / s
 
 
+# Test every feature that is common enough to matter. Rare ones are skipped, since they could pass on
+# luck and would describe very few people.
 def table(act, d, rows):
     out = []
     for j in range(act.shape[1]):
@@ -82,6 +92,8 @@ def table(act, d, rows):
 if __name__ == "__main__":
     d, x = load()
     month, y = d.month_index.to_numpy(), d.money.to_numpy()
+    # Choose the size on months 19 to 24, inside the explore period. Choosing it on the final year would
+    # use up the only fair test.
     if sys.argv[1] == "tune":
         train, check = month <= 18, (month > 18) & (month <= EXPLORE)
         cats = categories(d, train)

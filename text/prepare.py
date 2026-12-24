@@ -28,6 +28,8 @@ d = db.sql(f"""
     order by t.d, t.cid""").df()
 print("with text", len(d), "money back", round(d.money.mean(), 3))
 
+# Remove the CFPB's XXXX redactions and exact dollar amounts, so complaints group by what happened and
+# not by how they were redacted or how much was involved.
 clean = d.txt.str.replace(r"[X]{2,}[/X\d]*", " ", regex=True).str.replace(r"\{?\$[\d,. ]+\}?", " $ ", regex=True)
 d["clean"] = clean.str.replace(r"\s+", " ", regex=True).str.strip()
 d["words"] = d.clean.str.split().str.len()
@@ -38,6 +40,9 @@ P = (1 << 31) - 1
 a, b = rng.integers(1, P, 128, dtype=np.uint64), rng.integers(0, P, 128, dtype=np.uint64)
 
 
+# Intent: one popular template should count once, or a form letter would look like a theme. Method:
+# MinHash, which compares short fingerprints. Comparing every pair of texts directly would take billions
+# of comparisons.
 def sketch(text):
     w = re.findall(r"[a-z']+", text.lower())
     grams = {zlib.crc32(" ".join(w[i:i + 5]).encode()) for i in range(max(1, len(w) - 4))}
@@ -56,6 +61,8 @@ def find(i):
     return i
 
 
+# Only complaints that share a band are compared, and only those at 0.7 overlap are joined. A looser
+# cutoff would merge people who simply describe the same problem.
 for band in range(32):
     first = {}
     for i, key in enumerate(map(bytes, sig[:, band * 4:band * 4 + 4])):

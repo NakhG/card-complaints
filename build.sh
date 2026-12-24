@@ -6,6 +6,9 @@ set -euo pipefail
 export PYTHONIOENCODING=utf-8
 BIN="$CC_DATA_DIR/.venv/Scripts"; [ -d "$BIN" ] || BIN="$CC_DATA_DIR/.venv/bin"
 cd "$(dirname "$0")"
+# The order is the point. Definitions are checked before any table is built, the alarm rule is tested
+# before its alarms are quoted, and the page comes last so it can refuse to build on a claim that no
+# longer holds.
 echo "1/4 metric definitions"; "$BIN/python" metrics/compile.py --check
 echo "2/4 models and tests";   (cd dbt && "$BIN/dbt" --quiet build --full-refresh --profiles-dir .)
 echo "3/4 try to fool the scan"; "$BIN/python" checks/fool_the_scan.py

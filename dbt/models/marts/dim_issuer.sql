@@ -1,5 +1,6 @@
--- The card issuers with the most complaints in the window. issuer_id is ordered by a
--- hash so that nothing published hints at size; company stays in the warehouse.
+-- The card issuers with the most complaints in the window. Stopping at the largest keeps each
+-- company's rates steady enough to compare. issuer_id follows a hash of the name, so the order
+-- of the ids never reads as a ranking.
 with ranked as (
     select company, count(*) as complaints
     from {{ ref('stg_card_complaint') }}

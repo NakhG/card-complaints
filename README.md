@@ -1,4 +1,4 @@
-# Second Answer
+# Credit Card Complaints: What Gets Fixed
 
 Which credit card problems end in money back once a customer complains to the government, what has changed, and what is worth monitoring? One page, built from the public complaints the Consumer Financial Protection Bureau (CFPB) publishes.
 

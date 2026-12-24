@@ -1,0 +1,114 @@
+# Every chart on the page, described once.
+#
+# The build takes each chart's title from here, checks that its measures exist, and writes
+# site/charts.json: question, answer, measures, filters, caveat and the plotted numbers.
+# A figure without an entry, or an entry without a figure, stops the build.
+#
+# measures: names from complaint_outcomes.ossie.yaml, or model.column for the other dbt models,
+#           or source: something outside them.
+# data:     the key of the plotted numbers in the export, or a list of the page's own numbers.
+
+- id: field
+  title: For each dispute complaint to the government, banks gave about 3,000 credits
+  question: How many disputes does a bank settle for each one that becomes a complaint?
+  takeaway: About 3,000 credits for each dispute complaint in 2024, an estimate.
+  measures: [complaints, "source: CFPB card market report 2025"]
+  filters: Purchase disputes, calendar 2024
+  caveat: The report and the complaints cover overlapping but different sets of companies.
+  data: [credits_m, disputes_2024, credits_wide]
+- id: five
+  title: Each problem's share of complaints and of refunds
+  question: Which problems lead to most of the refunds?
+  takeaway: Five problems are {{five_volume}}% of complaints and {{five_refunds}}% of refunds.
+  measures: [volume_share, refund_share]
+  filters: All three years, the five problems with the most refunds
+  caveat: Counts complaints that ended in money back. The amounts aren't published.
+  data: five
+- id: stakes
+  title: "US credit cards in 2024: dollars involved, and complaints about them"
+  question: Do people complain most where the most money is?
+  takeaway: No. Interest is the biggest cost and draws the fewest complaints of the three.
+  measures: [complaints, "source: CFPB card market report 2025"]
+  filters: Interest, fees and purchase disputes, calendar 2024
+  caveat: Dollars cover large card issuers, complaints the companies on this page.
+  data: stakes
+- id: purse
+  title: Who usually pays, for every 100 complaints that ended in money back
+  question: Whose money is a refund?
+  takeaway: Usually the merchant's for {{purse_merchant}} of 100, the bank's own for {{purse_bank}}.
+  measures: [refund_share]
+  filters: All three years, problems grouped by who usually pays
+  caveat: Grouped by type of problem. The data doesn't say who paid in any single case.
+  data: [purse_merchant, purse_bank, purse_either, purse_unclear]
+- id: trend
+  title: Complaints ending in money back, by quarter
+  question: Is money back becoming less common?
+  takeaway: For disputes, yes, from {{dispute_y1}}% to {{dispute_y3}}% a year. The overall rate hides it.
+  measures: [money_back_rate]
+  filters: Purchase disputes, and all complaints
+  caveat: Can't separate stricter companies from weaker cases.
+  data: quarters
+- id: grew
+  title: Growth in complaints over two years, for the most common problems
+  question: What else is growing besides disputes?
+  takeaway: Rewards complaints rose {{rewards_rise}}%, faster than disputes.
+  measures: [complaints]
+  filters: Year one against year three, problems with at least 2,000 complaints in year three
+  caveat: More complaints can mean more problems or more people filing.
+  data: grew
+- id: words
+  title: Complaints using formal or legal stock phrases, by quarter
+  question: Are complaints being written differently?
+  takeaway: Stock phrases went from {{stock_y1}}% to {{stock_y3}}% of dispute complaints in two years.
+  measures: ["source: CFPB complaint text archive, counted by ingest/wording.py"]
+  filters: Published text only
+  caveat: Can't tell who or what wrote a complaint.
+  data: quarters
+- id: peers
+  title: Purchase dispute complaints that ended in money back
+  question: Does the company change how a dispute ends?
+  takeaway: Yes, from {{peer_low}}% at Barclays to {{peer_high}}% at Bank of America.
+  measures: [money_back_rate, complaints]
+  filters: Purchase disputes, all three years, by company
+  caveat: Not a quality score. A company may refund people before they ever complain.
+  data: peers
+- id: size
+  title: Dispute complaints per $1 billion of card balances, and the change over two years
+  question: Which companies draw the most dispute complaints for their size?
+  takeaway: JPMorgan Chase the fewest at {{size_low}}, Goldman Sachs the most at {{size_high}}.
+  measures: [fct_dispute_by_size.disputes_per_bn]
+  filters: Latest year, against two years earlier
+  caveat: Customers who pay in full carry small balances, which pushes a company's rate up.
+  data: size
+- id: monitor
+  title: Purchase dispute complaints each month, with limits set from the first 12 months
+  question: Would a simple monthly check have caught the rise?
+  takeaway: Yes, in {{month_flag}}, before the biggest jump in {{jump}}.
+  measures: [complaints]
+  filters: Purchase disputes, by month
+  caveat: Run after the fact, so it is no track record.
+  data: monitor
+- id: alarms
+  title: Alarms raised by the same scan, on real data and on data with nothing to find
+  question: How many alarms could be chance?
+  takeaway: About {{calm_alarms}} of {{alarms}}.
+  measures: [fct_jump.flagged]
+  filters: Every company and problem, months 13 to 36
+  caveat: Depends on how the calm data copies ordinary month-to-month noise.
+  data: [alarms, calm_alarms, calm_runs, caught_2x, caught_3x]
+- id: themes
+  title: How much more or less often complaints with each theme end in money back
+  question: Among similar complaints, which details go with a refund?
+  takeaway: A fee, {{theme_fee}} points more often. Settling a debt, {{theme_settle}} points less often.
+  measures: ["source: text/confirm.py, on the CFPB's published complaint text"]
+  filters: Same problem and same company, September 2025 to July 2026, near-copies merged
+  caveat: A pattern, not a cause. Theme names are approximate.
+  data: themes
+- id: methods
+  title: How often each method picks the complaint that ended in money back
+  question: Does reading the text help, and does a newer model beat counting words?
+  takeaway: The text helps. Word counts do as well as the language model.
+  measures: ["source: text/confirm.py, on the CFPB's published complaint text"]
+  filters: Trained on September 2023 to August 2025, scored on September 2025 to July 2026
+  caveat: Better than a guess, well short of predicting any one complaint.
+  data: methods

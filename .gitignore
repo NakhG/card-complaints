@@ -1,0 +1,13 @@
+# Data and the Python environment live outside the repo, in CC_DATA_DIR.
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+__pycache__/
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Built by export/export_site.py
+site/

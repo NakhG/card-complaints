@@ -1,0 +1,29 @@
+name: card_complaints
+version: "1.0.0"
+profile: card_complaints
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  # Folder holding raw/ and the DuckDB file. Lives outside the repo.
+  data_dir: "{{ env_var('CC_DATA_DIR') }}"
+  # Three full years. The CFPB changed its card categories in August 2023.
+  window_start: "2023-09-01"
+  window_end: "2026-09-01"
+  issuers_kept: 14
+
+models:
+  card_complaints:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  card_complaints:
+    problem:
+      +column_types:
+        needs_outside_evidence: boolean
+        too_vague: boolean

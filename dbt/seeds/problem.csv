@@ -1,0 +1,57 @@
+problem_id,issue,sub_issue,plain_name,lane
+purchase_dispute,Problem with a purchase shown on your statement,Credit card company isn't resolving a dispute about a purchase on your statement,Purchase dispute not resolved,investigate
+opened_without_consent,Getting a credit card,Card opened without my consent or knowledge,Card opened without consent,investigate
+fees,Fees or interest,Problem with fees,Fees,settle
+closed_by_company,Closing your account,Company closed your account,Company closed the account,explain
+unrecognized_charge,Problem with a purchase shown on your statement,Card was charged for something you did not purchase with the card,Charge the customer didn't make,investigate
+other_problem,"Other features, terms, or problems",Other problem,Other problem,unsorted
+payment_process,Problem when making payments,Problem during payment process,Payment processing,settle
+interest,Fees or interest,Charged too much interest,Too much interest,settle
+rewards,"Other features, terms, or problems",Problem with rewards from credit card,Rewards,settle
+application_denied,Getting a credit card,Application denied,Application denied,explain
+promo_not_received,"Advertising and marketing, including promotional offers",Didn't receive advertised or promotional terms,Promotional terms not honored,settle
+card_declined,Trouble using your card,Can't use card to make purchases,Card won't work for purchases,correct
+confusing_ads,"Advertising and marketing, including promotional offers",Confusing or misleading advertising about the credit card,Confusing advertising,explain
+report_status,Incorrect information on your report,Account status incorrect,Credit report: wrong account status,correct
+report_info,Incorrect information on your report,Account information incorrect,Credit report: wrong account details,correct
+report_not_fixed,Problem with a company's investigation into an existing problem,Their investigation did not fix an error on your report,Credit report: error not fixed,correct
+credit_limit,Trouble using your card,Credit card company won't increase or decrease your credit limit,Credit limit change refused,explain
+cannot_close,Closing your account,Can't close your account,Can't close the account,correct
+hardship,Struggling to pay your bill,Credit card company won't work with you while you're going through financial hardship,No help during hardship,unsorted
+customer_service,"Other features, terms, or problems",Problem with customer service,Customer service,unsorted
+report_someone_else,Incorrect information on your report,Information belongs to someone else,Credit report: someone else's information,correct
+rate_increase,Fees or interest,Unexpected increase in interest rate,Unexpected rate increase,settle
+bill_not_received,Problem when making payments,You never received your bill or did not know a payment was due,Bill never received,settle
+balance_transfer,"Other features, terms, or problems",Problem with balance transfer,Balance transfer,settle
+overcharged,Problem with a purchase shown on your statement,Overcharged for something you did purchase with the card,Overcharged by a merchant,investigate
+privacy,"Other features, terms, or problems",Privacy issues,Privacy,correct
+unrequested_card,Getting a credit card,Sent card you never applied for,Card sent without applying,investigate
+application_delay,Getting a credit card,Delay in processing application,Application delayed,explain
+report_misused,Improper use of your report,Reporting company used your report improperly,Credit report: improper use,correct
+replacement_card,Getting a credit card,Problem getting a working replacement card,Replacement card,correct
+report_inquiries,Improper use of your report,Credit inquiries on your report that you don't recognize,Credit report: unknown inquiry,correct
+report_statement,Problem with a company's investigation into an existing problem,Problem with personal statement of dispute,Credit report: statement of dispute,correct
+add_ons,"Other features, terms, or problems",Add-on products and services,Add-on products,settle
+report_dispute_phone,Problem with a company's investigation into an existing problem,Difficulty submitting a dispute or getting information about a dispute over the phone,Credit report: hard to file a dispute,correct
+report_old,Incorrect information on your report,Old information reappears or never goes away,Credit report: old information,correct
+report_no_notice,Problem with a company's investigation into an existing problem,Was not notified of investigation status or results,Credit report: no result given,correct
+arbitration,"Other features, terms, or problems",Credit card company forcing arbitration,Forced arbitration,explain
+cash_advance,"Other features, terms, or problems",Problem with cash advances,Cash advances,settle
+lower_payment,Struggling to pay your bill,Problem lowering your monthly payments,Lower monthly payment refused,unsorted
+monitoring_billing,Credit monitoring or identity theft protection services,Billing dispute for services,Credit monitoring: billing,settle
+report_missing,Incorrect information on your report,Information is missing that should be on the report,Credit report: missing information,correct
+report_slow,Problem with a company's investigation into an existing problem,Investigation took more than 30 days,Credit report: slow investigation,correct
+fraud_alerts,Problem with fraud alerts or security freezes,(none),Fraud alerts or freezes,investigate
+report_personal,Incorrect information on your report,Personal information incorrect,Credit report: wrong personal details,correct
+monitoring_cancel,Credit monitoring or identity theft protection services,Problem canceling credit monitoring or identify theft protection service,Credit monitoring: canceling,unsorted
+account_sold,Trouble using your card,Account sold or transferred to another company,Account moved to another company,correct
+bankruptcy,Struggling to pay your bill,Filed for bankruptcy,Bankruptcy,unsorted
+report_access,Unable to get your credit report or credit score,Other problem getting your report or credit score,Credit report: access,correct
+convenience_check,"Other features, terms, or problems",Problem with convenience check,Convenience checks,settle
+report_public,Incorrect information on your report,Public record information inaccurate,Credit report: public record,correct
+monitoring_terms,Credit monitoring or identity theft protection services,Problem with product or service terms changing,Credit monitoring: terms changed,unsorted
+monitoring_not_received,Credit monitoring or identity theft protection services,Didn't receive services that were advertised,Credit monitoring: not as advertised,unsorted
+report_offers,Improper use of your report,Received unsolicited financial product or insurance offers after opting out,Credit report: unwanted offers,correct
+report_employer,Improper use of your report,Report provided to employer without your written authorization,Credit report: given to an employer,correct
+monitoring_marketing,Credit monitoring or identity theft protection services,Received unwanted marketing or advertising,Credit monitoring: unwanted marketing,unsorted
+report_free,Unable to get your credit report or credit score,Problem getting your free annual credit report,Credit report: free annual copy,correct

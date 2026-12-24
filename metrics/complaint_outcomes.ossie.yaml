@@ -1,0 +1,123 @@
+# Card complaint metrics, defined once.
+#
+# Format: Apache Ossie (incubating) semantic model, spec 0.3.0.dev0, validated against
+# metrics/ossie-schema.json (see metrics/NOTICE.md). metrics/compile.py generates
+# dbt/models/marts/complaint_metrics.sql from this file.
+#
+# The model extension lists the cuts to publish and the smallest group worth showing. Each metric extension gives its label,
+# unit, basis, plausible range, caveat and evidence grade:
+#   observed   recorded in the CFPB file
+#   stated     the customer wrote it
+#   estimated  a model read it, so it must also name its interval
+
+version: 0.3.0.dev0
+name: complaint_outcomes
+description: How credit card complaints sent to the CFPB ended, by problem, issuer and year.
+
+custom_extensions:
+  - vendor_name: CARD_COMPLAINTS
+    data: '{"dbt_model":"complaint_metrics","floor":100,"cuts":{"all":[],"year":["year_index"],"quarter":["quarter_index"],"problem_quarter":["problem_id","quarter_index"],"month":["month_index"],"problem_month":["problem_id","month_index"],"lane":["lane"],"problem":["problem_id"],"problem_year":["problem_id","year_index"],"issuer":["issuer_id"],"issuer_problem":["issuer_id","problem_id"],"issuer_problem_year":["issuer_id","problem_id","year_index"],"card_type_problem":["card_type","problem_id"],"older_problem":["older_customer","problem_id"]}}'
+
+datasets:
+  - name: complaint_outcome
+    source: main.fct_complaint_outcome
+    description: Finished complaints against the 14 most complained-about card issuers, counted by year, problem, issuer, card type and customer age tag.
+
+    fields:
+      - name: year_index
+        expression: {sql: year_index}
+        dimension: {is_time: false}
+        datatype: Integer
+        description: "Year of the window. 1 is September 2023 to August 2024, 3 is September 2025 to August 2026."
+      - name: quarter_index
+        expression: {sql: quarter_index}
+        dimension: {is_time: false}
+        datatype: Integer
+        description: "Three-month period of the window. 1 is September to November 2023, 12 is June to August 2026."
+      - name: month_index
+        expression: {sql: month_index}
+        dimension: {is_time: false}
+        datatype: Integer
+        description: "Month of the window. 1 is September 2023, 36 is August 2026."
+      - name: problem_id
+        expression: {sql: problem_id}
+        dimension: {is_time: false}
+      - name: lane
+        expression: {sql: lane}
+        dimension: {is_time: false}
+        description: "The kind of fix the problem calls for: settle, investigate, correct or explain."
+      - name: issuer_id
+        expression: {sql: issuer_id}
+        dimension: {is_time: false}
+      - name: card_type
+        expression: {sql: card_type}
+        dimension: {is_time: false}
+      - name: older_customer
+        expression: {sql: older_customer}
+        dimension: {is_time: false}
+      - name: finished
+        expression: {sql: finished}
+        description: Complaints with a final outcome.
+      - name: money_back
+        expression: {sql: money_back}
+        description: Closed with monetary relief.
+      - name: other_fix
+        expression: {sql: other_fix}
+        description: Closed with non-monetary relief.
+      - name: explained
+        expression: {sql: explained}
+        description: Closed with an explanation only.
+      - name: expected_money_back
+        expression: {sql: expected_money_back}
+        description: Money-back count if each complaint matched its problem's rate across all issuers.
+
+    metrics:
+      - name: complaints
+        expression: {sql: "SUM(finished)"}
+        description: Complaints with a final outcome.
+        datatype: Integer
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Complaints","unit":"count","evidence":"observed","basis":"finished complaints","lo":1,"hi":1000000,"caveat":"Follows how many customers an issuer has, so it is never used to compare issuers."}'
+      - name: money_back_rate
+        expression: {sql: "SUM(money_back) / NULLIF(SUM(finished), 0)"}
+        description: Share of finished complaints that ended in money back.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Money-back rate","unit":"percent","evidence":"observed","basis":"of finished complaints","lo":0,"hi":1,"caveat":"The company picks the outcome category. Money back can be goodwill, so it does not show the bank was wrong."}'
+      - name: other_fix_rate
+        expression: {sql: "SUM(other_fix) / NULLIF(SUM(finished), 0)"}
+        description: Share of finished complaints that ended in a fix other than money.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Other-fix rate","unit":"percent","evidence":"observed","basis":"of finished complaints","lo":0,"hi":1,"caveat":"Covers corrected records, restored access and similar. Issuers differ in how readily they use this category."}'
+      - name: explained_rate
+        expression: {sql: "SUM(explained) / NULLIF(SUM(finished), 0)"}
+        description: Share of finished complaints that ended in an explanation only.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Explanation-only rate","unit":"percent","evidence":"observed","basis":"of finished complaints","lo":0,"hi":1,"caveat":"The CFPB finds that mislabeled outcomes most often land here, so it may run high."}'
+      - name: refund_share
+        expression: {sql: "SUM(money_back) / NULLIF(SUM(SUM(money_back)) OVER (PARTITION BY issuer_id, year_index), 0)"}
+        description: A problem's part of all the complaints that ended in money back.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Share of refunds","unit":"percent","evidence":"observed","basis":"of complaints that ended in money back, within the same issuer and year","lo":0,"hi":1,"cuts":["problem","problem_year","issuer_problem","issuer_problem_year","lane"],"caveat":"Counts refunds, not dollars. The CFPB does not publish the amount."}'
+      - name: volume_share
+        expression: {sql: "SUM(finished) / NULLIF(SUM(SUM(finished)) OVER (PARTITION BY issuer_id, year_index), 0)"}
+        description: A problem's part of all finished complaints.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Share of complaints","unit":"percent","evidence":"observed","basis":"of finished complaints, within the same issuer and year","lo":0,"hi":1,"cuts":["problem","problem_year","issuer_problem","issuer_problem_year","lane"],"caveat":"The customer picks the problem from a menu."}'
+      - name: like_for_like
+        expression: {sql: "SUM(money_back) / NULLIF(SUM(expected_money_back), 0)"}
+        description: Money back compared with what the same mix of problems gets across all issuers. 1 means the same.
+        datatype: Float
+        custom_extensions:
+          - vendor_name: CARD_COMPLAINTS
+            data: '{"label":"Like-for-like ratio","unit":"ratio","evidence":"observed","basis":"actual over expected money-back count","lo":0,"hi":10,"caveat":"Adjusts for the problem named, not for how strong each case was."}'

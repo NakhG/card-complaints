@@ -1,0 +1,7 @@
+card_complaints:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CC_DATA_DIR') }}/warehouse.duckdb"
+      threads: 4

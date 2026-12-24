@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: stg_card_complaint
+    columns:
+      - name: complaint_id
+        data_tests: [unique, not_null]
+      - name: year_index
+        data_tests: [{accepted_values: {arguments: {values: [1, 2, 3], quote: false}}}]
+  - name: dim_issuer
+    columns:
+      - name: issuer_id
+        data_tests: [unique, not_null]
+  - name: dim_problem
+    columns:
+      - name: problem_id
+        data_tests: [unique, not_null]
+      - name: lane
+        data_tests: [{accepted_values: {arguments: {values: [settle, investigate, correct, explain, unsorted]}}}]
+  - name: fct_complaint_outcome
+    columns:
+      - name: problem_id
+        data_tests: [not_null, {relationships: {arguments: {to: ref('dim_problem'), field: problem_id}}}]
